@@ -2,6 +2,7 @@ use std::path::Path;
 
 use gtde_error::error::Error;
 use serde::{Serialize, de::DeserializeOwned};
+use colored::Colorize;
 
 use crate::datablocks::{
     block_wrapper::BlockWrapper, datablock_wrapper::DatablockWrapper, reference::Reference,
@@ -42,7 +43,7 @@ where
         println!(
             "Added {} with id {} to {}",
             name,
-            Into::<i64>::into(result),
+            format!("{}", Into::<i64>::into(result)).green(),
             datablock_name
         );
         Ok(result)
@@ -78,7 +79,7 @@ impl<T: Serialize + DeserializeOwned + PartialEq> TargettedConstructor for Block
         println!(
             "Added {} with id {} to {}",
             object_name,
-            Into::<i64>::into(result),
+            format!("{}", Into::<i64>::into(result)).green(),
             datablock_name
         );
         Ok(result)
