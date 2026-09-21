@@ -64,23 +64,23 @@ pub struct WardenObjectiveEvent {
     pub chain_puzzle: Reference<ChainedPuzzle>,
     pub clear_dimension: bool,
     pub condition: WorldEventConditionPair,
-    pub count: i64,
+    pub count: i32,
     pub custom_sub_objective: LocalizedText,
     pub custom_sub_objective_header: LocalizedText,
-    pub delay: f64,
+    pub delay: f32,
     #[serde(rename = "DialogueID")]
     pub dialogue_id: Reference<UndefinedReferenceItem>,
     pub dimension_index: EnumWrapper<DimensionIndex>,
-    pub duration: f64,
+    pub duration: f32,
     pub enabled: bool,
     #[serde(rename = "EnemyID")]
     pub enemy_id: EnumWrapper<EEnemyName>,
     pub enemy_wave_data: GenericEnemyWaveData,
     pub fog_setting: Reference<UndefinedReferenceItem>,
-    pub fog_transition_duration: f64,
+    pub fog_transition_duration: f32,
     pub layer: EnumWrapper<LgLayerType>,
     pub local_index: EnumWrapper<LocalZoneIndex>,
-    pub position: Vector3<f64>,
+    pub position: Vector3<f32>,
     #[serde(rename = "SoundID")]
     pub sound_id: Reference<UndefinedReferenceItem>,
     pub sound_subtitle: LocalizedText,
@@ -95,7 +95,7 @@ pub struct WardenObjectiveEvent {
 #[derive(Serialize, Deserialize, Default)]
 #[serde(rename_all = "PascalCase")]
 pub struct WorldEventConditionPair {
-    pub condition_index: i64,
+    pub condition_index: i32,
     pub is_true: bool,
 }
 
@@ -103,9 +103,9 @@ pub struct WorldEventConditionPair {
 #[serde(rename_all = "PascalCase")]
 pub struct GenericEnemyWaveData {
     pub intel_message: LocalizedText,
-    pub spawn_delay: f64,
+    pub spawn_delay: f32,
     pub trigger_alarm: bool,
-    pub area_distance: i64,
+    pub area_distance: i32,
     pub wave_population: Reference<SurvivalWavePopulation>,
     pub wave_settings: Reference<SurvivalWaveSettings>,
 }
