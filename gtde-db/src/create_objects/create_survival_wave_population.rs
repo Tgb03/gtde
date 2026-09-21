@@ -44,22 +44,22 @@ impl Satisfied for SurvivalWavePopulationIntermediary {
 impl Into<SurvivalWavePopulation> for SurvivalWavePopulationIntermediary {
     fn into(self) -> SurvivalWavePopulation {
         SurvivalWavePopulation {
-            wave_role_boss: self.boss.map(|e| e.as_u32() as i64).unwrap_or(-1).into(),
+            wave_role_boss: self.boss.map(|e| e.as_u32() as i64).unwrap_or(13).into(),
             wave_role_mini_boss: self
                 .mini_boss
                 .map(|e| e.as_u32() as i64)
-                .unwrap_or(-1)
+                .unwrap_or(13)
                 .into(),
-            wave_role_special: self.special.map(|e| e.as_u32() as i64).unwrap_or(-1).into(),
+            wave_role_special: self.special.map(|e| e.as_u32() as i64).unwrap_or(13).into(),
             wave_role_standard: self
                 .standard
                 .map(|e| e.as_u32() as i64)
-                .unwrap_or(-1)
+                .unwrap_or(13)
                 .into(),
             wave_role_weakling: self
                 .weakling
                 .map(|e| e.as_u32() as i64)
-                .unwrap_or(-1)
+                .unwrap_or(13)
                 .into(),
         }
     }
