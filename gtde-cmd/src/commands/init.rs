@@ -1,6 +1,7 @@
 use std::{fmt::Display, fs, path::Path};
 
 use clap::ValueEnum;
+use colored::Colorize;
 use gtde_error::error::Error;
 use gtde_file::file_utils;
 use include_dir::{Dir, include_dir};
@@ -129,6 +130,14 @@ pub fn init<'a>(path: &'a Path) -> Result<(), Error> {
     let config_data = serde_json::to_string_pretty(&Config::default()).unwrap_or_default();
     file_utils::create_file_if_doesnt_exist(path, "gtde.config", config_data)?;
     initialize_schemas(path)?;
+    
+    println!("{}", "Project initialized.".green());
+    println!("{}", "Make sure to do the following:".green());
+    println!("{}", " - set the profile path in the gtde.config".green());
+    println!("{}", " - add an icon.png of size 256x256.".green());
+    println!("{}", " - set the manifest project name and description.".green());
+    println!("{}", " - update the readme.".green());
+    println!("{}", " - update the changelog.".green());
 
     Ok(())
 }

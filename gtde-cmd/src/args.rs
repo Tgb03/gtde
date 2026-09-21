@@ -25,6 +25,7 @@ impl Display for VersionType {
 }
 
 #[derive(Parser, Debug)]
+#[command(version)]
 #[command(name = "gtde")]
 pub struct Cli {
     #[command(subcommand)]
