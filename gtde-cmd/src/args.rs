@@ -109,9 +109,10 @@ impl Command {
 
                 build::build(version, &env_path)
             }
-            Command::New { project_name, minimum_viable } => {
-                new::new(project_name, &env_path, minimum_viable).map_err(|e| e.into())
-            }
+            Command::New {
+                project_name,
+                minimum_viable,
+            } => new::new(project_name, &env_path, minimum_viable).map_err(|e| e.into()),
             Command::Init => init::init(&env_path).map_err(|e| e.into()),
             Command::AddDependency { path } => add_dependency::add_dependency(&env_path, path),
             Command::SetProfilePath { path } => set_profile_path::set_profile_path(&env_path, path),

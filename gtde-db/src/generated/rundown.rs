@@ -1,7 +1,12 @@
 use serde::{Deserialize, Serialize};
 
 use crate::{
-    datablocks::reference::Reference, generated::{EnumWrapper, UndefinedReferenceItem, enemy_population::EnemyPopulation, survival_wave_population::SurvivalWavePopulation, survival_wave_settings::SurvivalWaveSettings, text::LocalizedText, vector::Vector2},
+    datablocks::reference::Reference,
+    generated::{
+        EnumWrapper, UndefinedReferenceItem, enemy_population::EnemyPopulation,
+        survival_wave_population::SurvivalWavePopulation,
+        survival_wave_settings::SurvivalWaveSettings, text::LocalizedText, vector::Vector2,
+    },
 };
 
 #[derive(Serialize, Deserialize)]
@@ -158,7 +163,8 @@ pub struct BuildLayerFromData {
 
 #[derive(Serialize, Deserialize, Default)]
 pub enum LgLayerType {
-    #[default] MainLayer,
+    #[default]
+    MainLayer,
     SecondaryLayer,
     ThirdLayer,
 }
@@ -210,7 +216,8 @@ pub struct DimensionInExpeditionData {
 #[serde(rename_all = "SCREAMING_SNAKE_CASE")]
 pub enum DimensionIndex {
     #[serde(rename = "Reality")]
-    #[default] Reality,
+    #[default]
+    Reality,
     #[serde(rename = "Dimension_1")]
     Dimension1,
     #[serde(rename = "Dimension_2")]
@@ -333,7 +340,8 @@ pub struct ArtifactZoneDistribution {
 #[derive(Serialize, Deserialize, Default)]
 pub enum LocalZoneIndex {
     #[serde(rename = "Zone_0")]
-    #[default] Zone0,
+    #[default]
+    Zone0,
     #[serde(rename = "Zone_1")]
     Zone1,
     #[serde(rename = "Zone_2")]

@@ -3,7 +3,9 @@ use gtde_error::error::{Error, ErrorRanOutOfPersistentIDs};
 use serde::{Deserialize, Serialize, de::DeserializeOwned};
 use serde_json::Value;
 use std::{
-    ops::{Deref, DerefMut}, path::Path, vec::IntoIter,
+    ops::{Deref, DerefMut},
+    path::Path,
+    vec::IntoIter,
 };
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -121,7 +123,10 @@ impl<T> DatablockWrapper<T> {
         self.blocks.push(BlockWrapper::new(data, name, id));
         self.ensure_correct();
 
-        Some(AddResult { was_added: true, reference: id.into() })
+        Some(AddResult {
+            was_added: true,
+            reference: id.into(),
+        })
     }
 
     fn check_exists<P: Satisfied<Target = T>>(&self, data: &P) -> Option<Reference<T>> {

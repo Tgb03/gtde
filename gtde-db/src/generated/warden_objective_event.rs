@@ -1,13 +1,25 @@
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
-use crate::{datablocks::reference::Reference, generated::{EnumWrapper, UndefinedReferenceItem, chained_puzzle::ChainedPuzzle, enums::EEnemyName, rundown::{DimensionIndex, LgLayerType, LocalZoneIndex}, survival_wave_population::SurvivalWavePopulation, survival_wave_settings::SurvivalWaveSettings, text::LocalizedText, vector::Vector3}};
-
+use crate::{
+    datablocks::reference::Reference,
+    generated::{
+        EnumWrapper, UndefinedReferenceItem,
+        chained_puzzle::ChainedPuzzle,
+        enums::EEnemyName,
+        rundown::{DimensionIndex, LgLayerType, LocalZoneIndex},
+        survival_wave_population::SurvivalWavePopulation,
+        survival_wave_settings::SurvivalWaveSettings,
+        text::LocalizedText,
+        vector::Vector3,
+    },
+};
 
 #[repr(i32)]
 #[derive(Serialize, Deserialize, JsonSchema, Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum WardenObjectiveEventType {
-    #[default] None = 0,
+    #[default]
+    None = 0,
     OpenSecurityDoor = 1,
     UnlockSecurityDoor = 2,
     AllLightsOff = 3,
@@ -40,7 +52,7 @@ pub enum WardenObjectiveEventType {
     ClearDimension = 30,
     StartRepeatingFog = 31,
     StopSustainedEvent = 32,
-    EventBreak = 999
+    EventBreak = 999,
 }
 
 #[derive(Serialize, Default, Deserialize)]
@@ -119,7 +131,8 @@ pub enum TerminalCommand {
     Locate,
     #[serde(rename = "MAX_COUNT")]
     MaxCount,
-    #[default] None,
+    #[default]
+    None,
     Open,
     Override,
     Ping,
@@ -151,14 +164,16 @@ pub enum TerminalCommand {
 
 #[derive(Serialize, Deserialize, JsonSchema, Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum TermCommandRule {
-    #[default] Normal,
+    #[default]
+    Normal,
     OnlyOnce,
     OnlyOnceDelete,
 }
 
 #[derive(Serialize, Deserialize, JsonSchema, Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum WardenObjectiveEventTrigger {
-    #[default] None,
+    #[default]
+    None,
     OnStart,
     OnMid,
     OnEnd,

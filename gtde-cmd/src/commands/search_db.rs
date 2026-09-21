@@ -39,9 +39,9 @@ pub fn search_db(
         serde_json::from_slice(&data)?;
 
     for value in json_value.as_ref() {
-        if id.is_none_or(|id| id == value.persistent_id) || 
-            name.as_ref().is_none_or(|name| name == &value.name) {
-                
+        if id.is_none_or(|id| id == value.persistent_id)
+            || name.as_ref().is_none_or(|name| name == &value.name)
+        {
             if let Some(custom) = custom_field.as_ref() {
                 println!(
                     "{}: {}\n",
@@ -53,7 +53,11 @@ pub fn search_db(
                 continue;
             }
 
-            println!("{}: {}", value.persistent_id, serde_json::to_string_pretty(&value.data)?.green());
+            println!(
+                "{}: {}",
+                value.persistent_id,
+                serde_json::to_string_pretty(&value.data)?.green()
+            );
             number_of_found_objects += 1;
         }
     }
