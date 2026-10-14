@@ -76,7 +76,10 @@ fn build_debug(env_path: &Path, config: &Config, manifest: &Manifest) -> Result<
 
     for dll_path in &config.extra_dll_locations {
         let name = dll_path.components().last().unwrap();
-        fs::copy(&dll_path, mod_location.join(name)).map_err(Error::io_at(dll_path))?;
+        let _ = fs::copy(&dll_path, mod_location.join(name)).map_err(Error::io_at(dll_path))
+            .map_err(|err| {
+                eprintln!("Error passing DLL: {err:?}");
+            });
     }
 
     println!("{}", "Debug built succesfully".green());
