@@ -3,31 +3,28 @@
   "title": "LevelGenerationOverride",
   "type": "object",
   "properties": {
-    "LevelLayoutID": {
-      "type": "integer",
-      "minimum": 0,
-      "maximum": 4294967295
-    },
-    "ZoneOverrides": {
+    "ExtraComplexResourceToLoad": {
       "type": "array",
       "items": {
-        "$ref": "#/$defs/ZoneOverride"
-      },
-      "default": []
+        "$ref": "#/$defs/Complex"
+      }
     },
     "GeoOverrides": {
       "type": "array",
       "items": {
         "$ref": "#/$defs/GeoOverride"
-      },
-      "default": []
+      }
     },
-    "ExtraComplexResourceToLoad": {
+    "LevelLayoutID": {
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+    },
+    "ZoneOverrides": {
       "type": "array",
       "items": {
-        "$ref": "#/$defs/Complex"
-      },
-      "default": []
+        "$ref": "#/$defs/ZoneOverride"
+      }
     }
   },
   "required": [
@@ -36,9 +33,98 @@
     "GeoOverrides",
     "ExtraComplexResourceToLoad"
   ],
-  "additionalProperties": false,
-
   "$defs": {
+    "AreaOverride": {
+      "type": "object",
+      "properties": {
+        "LG_ExpanderID": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "PreviousCellInternalAreaID": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "PreviousCellPosition": {
+          "$ref": "#/$defs/LGGridPosition"
+        }
+      },
+      "required": [
+        "PreviousCellPosition",
+        "PreviousCellInternalAreaID",
+        "LG_ExpanderID"
+      ]
+    },
+    "Complex": {
+      "type": "string",
+      "enum": [
+        "Mining",
+        "Service",
+        "Tech"
+      ]
+    },
+    "GeoOverride": {
+      "type": "object",
+      "properties": {
+        "Altitude": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "Geomorph": {
+          "type": "string"
+        },
+        "Position": {
+          "$ref": "#/$defs/LGGridPosition"
+        },
+        "Rotation": {
+          "$ref": "#/$defs/GeoRotation"
+        },
+        "NorthPlug": {
+          "type": "string"
+        },
+        "EastPlug": {
+          "type": "string"
+        },
+        "SouthPlug": {
+          "type": "string"
+        },
+        "WestPlug": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "Position",
+        "Geomorph",
+        "Rotation",
+        "Altitude"
+      ]
+    },
+    "GeoRotation": {
+      "type": "string",
+      "enum": [
+        "Forwards",
+        "Right",
+        "Backwards",
+        "Left"
+      ]
+    },
+    "LGGridPosition": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "z": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "required": [
+        "x",
+        "z"
+      ]
+    },
     "ZoneOverride": {
       "type": "object",
       "properties": {
@@ -46,81 +132,11 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AreaOverride"
-          },
-          "default": []
+          }
         }
       },
       "required": [
         "AreaOverrides"
-      ],
-      "additionalProperties": false
-    },
-
-    "AreaOverride": {
-      "type": "object",
-      "properties": {
-        "PreviousCellPosition": {
-          "$ref": "#/$defs/LG_GridPosition"
-        },
-        "PreviousCellInternalAreaID": {
-          "type": "integer"
-        },
-        "LG_ExpanderID": {
-          "type": "integer"
-        }
-      },
-      "required": [
-        "PreviousCellPosition",
-        "PreviousCellInternalAreaID",
-        "LG_ExpanderID"
-      ],
-      "additionalProperties": false
-    },
-
-    "GeoOverride": {
-      "type": "object",
-      "properties": {
-        "Position": {
-          "$ref": "#/$defs/LG_GridPosition"
-        },
-        "Geomorph": {
-          "type": "string"
-        },
-        "Rotation": {
-          "type": "number"
-        }
-      },
-      "required": [
-        "Position",
-        "Geomorph",
-        "Rotation"
-      ],
-      "additionalProperties": false
-    },
-
-    "LG_GridPosition": {
-      "type": "object",
-      "properties": {
-        "x": {
-          "type": "integer"
-        },
-        "z": {
-          "type": "integer"
-        }
-      },
-      "required": [
-        "x",
-        "z"
-      ],
-      "additionalProperties": false
-    },
-
-    "Complex": {
-      "type": "string",
-      "enum": [
-        "Mining",
-        "Service",
-        "Tech"
       ]
     }
   }
