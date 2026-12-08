@@ -63,7 +63,7 @@ fn build_debug(env_path: &Path, config: &Config, manifest: &Manifest) -> Result<
 
     file_utils::copy_folder_by_name(env_path, &destination_bepinex, "Assets", true)?;
     file_utils::copy_folder_by_name(env_path, &destination_bepinex, "config", true)?;
-    file_utils::copy_folder_by_name(env_path, &mod_location, "Custom", true)?;
+    file_utils::copy_folder_by_name(env_path, &mod_location.join(&manifest.name), "Custom", true)?;
     file_utils::copy_folder(
         &env_path.join("plugins"),
         &mod_location.join(&manifest.name),
