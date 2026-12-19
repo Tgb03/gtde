@@ -157,6 +157,11 @@ impl<T> DatablockWrapper<T> {
 
         Ok(AddResult::new((first_empty_id as u32).into(), true))
     }
+
+    pub fn get_block(&self, persistent_id: u32) -> Option<&BlockWrapper<T>> {
+        self.blocks.iter()
+            .find(|b| b.persistent_id == persistent_id)
+    }
 }
 
 impl<T: Serialize + DeserializeOwned> DatablockWrapper<T> {

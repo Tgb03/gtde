@@ -2,13 +2,7 @@ use clap::{Parser, ValueEnum};
 use std::{env, fmt::Display};
 
 use crate::commands::{
-    add_dependency, build,
-    create::{self, CreateFiles},
-    grab_db,
-    init::{self, DatablockEnum},
-    new,
-    search_db::search_db,
-    set_profile_path,
+    add_dependency, build, create::{self, CreateFiles}, grab_db, init::{self, DatablockEnum}, new, search_db::search_db, set_profile_path, special_search::{SpecialSearch, special_search},
 };
 use gtde_error::error::Error;
 
@@ -95,6 +89,13 @@ enum Command {
         #[arg(short = 'f', long = "custom-field")]
         custom_field: Option<String>,
     },
+    SpecialSearch {
+        /// Name of the special search, e.g. "resources"
+        search: SpecialSearch,
+        /// The persistentID to search for
+        #[arg(short= 'i', long = "persistent-id")]
+        id: u32
+    }
 }
 
 impl Command {
@@ -128,6 +129,7 @@ impl Command {
                 name,
                 custom_field,
             } => search_db(&env_path, db, id, name, custom_field),
+            Command::SpecialSearch { search, id } => special_search(&env_path, search, id),
         }
     }
 }

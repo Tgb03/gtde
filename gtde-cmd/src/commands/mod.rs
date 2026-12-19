@@ -5,4 +5,5 @@ pub mod grab_db;
 pub mod init;
 pub mod new;
 pub mod search_db;
+pub mod special_search;
 pub mod set_profile_path;

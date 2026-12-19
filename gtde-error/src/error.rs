@@ -34,6 +34,8 @@ pub enum Error {
     DatablockAlreadyExists(String),
     #[error("String {0} did not match any existing datablock.")]
     NoMatchingDataBlock(String),
+    #[error("ID {0} did not match any existing datablock.")]
+    NoMatchingDataBlockID(u32),
     #[error("String {0} matched multiple datablocks: \n{1:?}")]
     AmbiguousDataBlock(String, Vec<String>),
     #[error("Constructor {0} did not exist. Created a default one in create/ folder.")]
